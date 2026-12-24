@@ -211,6 +211,23 @@ check(
     plain.calls().join(' '),
 );
 
+/*
+ * **A canvas app hands an unset whole number over as `0`, never `null`** — the
+ * formula Studio writes for it, and `Blank()` arrives the same way. The clamp
+ * to one row then fetched a card at a time: the 0.4.8 probe in the published
+ * test app read `pageSize: 1`, one card loaded of 23.
+ */
+for (const unset of [0, -1]) {
+    const zeroPage = bind({ host: 'canvas', inputs: { pageSize: unset } });
+
+    check(
+        `a page size of ${unset} is unset, as a canvas app hands it over: nothing asked for, the host's page of cards`,
+        zeroPage.calls().filter((call) => call.startsWith('setPageSize')).length === 0
+            && zeroPage.props().cards.length === plain.props().cards.length && plain.props().cards.length > 1,
+        `${zeroPage.props().cards.length} cards against ${plain.props().cards.length}, calls: ${zeroPage.calls().join(' ')}`,
+    );
+}
+
 const overriding = bind({ inputs: { pageSize: 3 } });
 
 check(
