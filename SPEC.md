@@ -242,7 +242,7 @@ not from the browser pane. What canvas hands over, against the form:
 | | Form (subgrid) | Canvas |
 | --- | --- | --- |
 | A Choice's `getValue` | the string `"858010003"` | **the number** `858010003` |
-| First page | the subgrid's size (4) | **1 card** — `pageSize: 1`, the host's default; `totalResultCount` 23, the whole table |
+| First page | the subgrid's size (4) | **1 card** — `pageSize: 1`, which was this board's own doing and not the host's default: Studio's `0` for the unset **Page size**, clamped to 1 (fixed in 0.6.1). `pcf-data-table` 0.8.1, unset, drew 25 rows of the same table in this app; `totalResultCount` 23, the whole table |
 | `getViewId()` | the view's id | `undefined` |
 | Columns | the view's, roles among them | each role **twice** — once by alias with `order: -1`, once as an Items column — and an **unbound optional role arrives as a column** `{ name: null, alias: "valueField", dataType: "SingleLine.Text" }`. Found by alias, the 0.4.x board reads it as bound: the published board printed *"Totals: the 1 cards loaded so far"* with no Lane total column set |
 | Sort in place + `refresh()` | applied | applied; Load more follows it |
